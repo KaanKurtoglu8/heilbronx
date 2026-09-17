@@ -1,0 +1,28 @@
+{
+  "activeAreas": [
+    {
+      "name": "Heilbronn",
+      "enabled": true,
+      "bounds": {
+        "north": 49.167233,
+        "south": 49.11925,
+        "east": 9.243046,
+        "west": 9.19794
+      }
+    }
+  ],
+
+  "initialBounds": {
+    "north": 49.171222,
+    "south": 49.11469,
+    "east": 9.258221,
+    "west": 9.194424
+  },
+
+  "cameraBounds": {
+    "north": 49.227752,
+    "south": 49.058076,
+    "east": 9.322658,
+    "west": 9.111153
+  }
+}

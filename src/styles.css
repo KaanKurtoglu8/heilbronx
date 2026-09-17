@@ -1,0 +1,385 @@
+/* ------------------------------------------------------------------------
+   Heilbronx – GTA San Andreas-inspired map UI
+   All tunable sizes live in the :root variables below.
+   ------------------------------------------------------------------------ */
+
+:root {
+  /* Static markers */
+  --marker-size: 40px;
+  --marker-active-scale: 1.3;
+  --marker-label-font-size: 14px;
+
+  /* Player */
+  --player-size: 44px;
+
+  /* Legend */
+  --legend-width: 150px;
+  --legend-font-size: 13px;
+  --legend-icon-size: 26px;
+
+  /* Logo */
+  --logo-width: 220px;
+
+  /* Desktop crosshair */
+  --crosshair-size: 140px;
+  --crosshair-gap: 14px; /* empty space in the middle (lines do not connect) */
+  --crosshair-thickness: 2px;
+  --crosshair-color: #ffffff;
+  --crosshair-outline: rgba(0, 0, 0, 0.6);
+
+  /* Inactive (non-GTA) territory */
+  --inactive-blur: 3px;
+  --inactive-saturate: 60%;
+  --inactive-brightness: 70%;
+  --inactive-overlay: rgba(0, 0, 0, 0.18);
+
+  /* Layering (mask, markers and player live inside the map's own panes) */
+  --z-map: 0;
+  --z-logo: 30;
+  --z-legend: 40;
+  --z-compass-button: 45;
+  --z-crosshair: 60;
+  --z-error: 70;
+
+  --font-stack: 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
+}
+
+@media (max-width: 600px) {
+  :root {
+    --marker-size: 32px;
+    --marker-label-font-size: 12px;
+    --player-size: 36px;
+    --legend-width: 112px;
+    --legend-font-size: 11px;
+    --legend-icon-size: 20px;
+    --logo-width: 150px;
+  }
+}
+
+/* ---- Page ------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000000;
+  font-family: var(--font-stack);
+  -webkit-text-size-adjust: 100%;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.map-wrapper {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #000000;
+}
+
+.map {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-map);
+}
+
+/* Hide the native cursor over the map on mouse devices; the crosshair replaces it. */
+@media (hover: hover) and (pointer: fine) {
+  .map,
+  .map * {
+    cursor: none !important;
+  }
+}
+
+/* ---- Inactive-area mask (inside the map's overlay pane) ---------------- */
+
+.inactive-mask {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+
+.inactive-mask__panel {
+  position: absolute;
+  display: none;
+  pointer-events: none;
+  background: var(--inactive-overlay);
+  -webkit-backdrop-filter: blur(var(--inactive-blur)) saturate(var(--inactive-saturate))
+    brightness(var(--inactive-brightness));
+  backdrop-filter: blur(var(--inactive-blur)) saturate(var(--inactive-saturate))
+    brightness(var(--inactive-brightness));
+}
+
+/* ---- Static markers ---------------------------------------------------- */
+
+.map-markers {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.map-marker {
+  position: absolute;
+  width: var(--marker-size);
+  height: var(--marker-size);
+  /* Anchor: bottom center of the icon box sits on the geographic point. */
+  margin-left: calc(var(--marker-size) / -2);
+  margin-top: calc(var(--marker-size) * -1);
+  pointer-events: auto;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  /* Set per marker from markers.json order (first entry = highest). */
+  z-index: var(--marker-order, 0);
+}
+
+/* A hovered / selected marker is always on top. */
+.map-marker.is-active {
+  z-index: 100000;
+}
+
+.map-marker__body {
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 100%;
+  transition: transform 0.15s ease-out;
+  will-change: transform;
+}
+
+.map-marker.is-active .map-marker__body {
+  transform: scale(var(--marker-active-scale));
+}
+
+.map-marker__icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.map-marker__label {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 4px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  color: #ffffff;
+  font-weight: bold;
+  font-size: var(--marker-label-font-size);
+  letter-spacing: 0.02em;
+  text-shadow:
+    -1px -1px 0 #000,
+    1px -1px 0 #000,
+    -1px 1px 0 #000,
+    1px 1px 0 #000,
+    0 0 3px #000;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s ease-out;
+}
+
+.map-marker.is-active .map-marker__label {
+  opacity: 1;
+  /* Keep the label above the enlarged icon. */
+  bottom: calc(var(--marker-size) * var(--marker-active-scale) + 4px);
+}
+
+/* ---- Player (inside the map's float pane, above the mask) -------------- */
+
+.player-marker {
+  position: absolute;
+  width: var(--player-size);
+  height: var(--player-size);
+  /* Anchor: center of the icon sits on the geographic point. */
+  margin-left: calc(var(--player-size) / -2);
+  margin-top: calc(var(--player-size) / -2);
+  pointer-events: none;
+}
+
+.player-marker__icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform-origin: 50% 50%;
+  transition: transform 0.2s linear;
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.9));
+}
+
+/* ---- Logo -------------------------------------------------------------- */
+
+.logo {
+  position: fixed;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: var(--logo-width);
+  max-width: calc(100vw - 2 * var(--legend-width) - 16px);
+  height: auto;
+  z-index: var(--z-logo);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ---- Legend ------------------------------------------------------------ */
+
+.legend {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: var(--legend-width);
+  z-index: var(--z-legend);
+  border: 2px solid #000000;
+  border-right: none;
+  background: #000000;
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.legend__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  background: #000000;
+  color: #ffffff;
+  font-size: var(--legend-font-size);
+  font-weight: bold;
+  letter-spacing: 0.02em;
+  border-bottom: 1px solid #ffffff;
+  transition:
+    background-color 0.12s ease-out,
+    color 0.12s ease-out;
+}
+
+.legend__row:last-child {
+  border-bottom: none;
+}
+
+.legend__row.is-active {
+  background: #ffffff;
+  color: #000000;
+}
+
+.legend__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.legend__icon {
+  flex: 0 0 auto;
+  width: var(--legend-icon-size);
+  height: var(--legend-icon-size);
+  object-fit: contain;
+}
+
+/* ---- Compass permission button (iOS only) ------------------------------ */
+
+.compass-button {
+  position: fixed;
+  left: 10px;
+  bottom: 28px;
+  z-index: var(--z-compass-button);
+  padding: 6px 10px;
+  border: 2px solid #ffffff;
+  border-radius: 0;
+  background: #000000;
+  color: #ffffff;
+  font-family: var(--font-stack);
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+/* ---- Desktop crosshair ------------------------------------------------- */
+
+.crosshair {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  z-index: var(--z-crosshair);
+  pointer-events: none;
+  display: none;
+  will-change: transform;
+}
+
+.has-fine-pointer .crosshair.is-visible {
+  display: block;
+}
+
+.crosshair__line {
+  position: absolute;
+  background: var(--crosshair-color);
+  box-shadow: 0 0 0 1px var(--crosshair-outline);
+}
+
+/* Four separate arms leave an open gap at the pointer position. */
+.crosshair__line--left,
+.crosshair__line--right {
+  top: calc(var(--crosshair-thickness) / -2);
+  width: calc((var(--crosshair-size) - var(--crosshair-gap)) / 2);
+  height: var(--crosshair-thickness);
+}
+
+.crosshair__line--left {
+  right: calc(var(--crosshair-gap) / 2);
+}
+
+.crosshair__line--right {
+  left: calc(var(--crosshair-gap) / 2);
+}
+
+.crosshair__line--up,
+.crosshair__line--down {
+  left: calc(var(--crosshair-thickness) / -2);
+  width: var(--crosshair-thickness);
+  height: calc((var(--crosshair-size) - var(--crosshair-gap)) / 2);
+}
+
+.crosshair__line--up {
+  bottom: calc(var(--crosshair-gap) / 2);
+}
+
+.crosshair__line--down {
+  top: calc(var(--crosshair-gap) / 2);
+}
+
+/* ---- Map loading error ------------------------------------------------- */
+
+.map-error {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: var(--z-error);
+  max-width: min(90vw, 420px);
+  padding: 14px 18px;
+  border: 2px solid #ffffff;
+  background: #000000;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: bold;
+  text-align: center;
+}

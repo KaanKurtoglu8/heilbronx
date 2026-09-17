@@ -1,0 +1,194 @@
+[
+    {
+    "name": "Kaan's House",
+    "latitude": 49.132047,
+    "longitude": 9.226607,
+    "type": "house1",
+    "description": "Optional description",
+    "visible": true
+    },
+    {
+    "name": "Arad's House",
+    "latitude": 49.144221,
+    "longitude": 9.219400,
+    "type": "house2",
+    "description": "Optional description",
+    "visible": true
+    },
+    {
+    "name": "Pizza Kebabhaus",
+    "latitude": 49.144974,
+    "longitude": 9.220698,
+    "type": "döner",
+    "description": "Optional description",
+    "visible": true
+    },
+    {
+    "name": "Superschmarrn",
+    "latitude": 49.143664,
+    "longitude": 9.217077,
+    "type": "bar",
+    "description": "Optional description",
+    "visible": true
+    },
+    {
+    "name": "Irish Pub Heilbronn",
+    "latitude": 49.144959,
+    "longitude": 9.219429,
+    "type": "bar",
+    "description": "Optional description",
+    "visible": true
+    },
+    {
+    "name": "Craftelicious",
+    "latitude": 49.140002,
+    "longitude": 9.215816,
+    "type": "bar",
+    "description": "Optional description",
+    "visible": true
+    },
+    {
+    "name": "unschlagBar",
+    "latitude": 49.143981,
+    "longitude": 9.222085,
+    "type": "bar",
+    "description": "Optional description",
+    "visible": true
+    },
+    {
+    "name": "Jonny's Sportsbar",
+    "latitude": 49.142361,
+    "longitude": 9.221282,
+    "type": "bar",
+    "description": "Optional description",
+    "visible": true
+    },
+    {
+    "name": "Star Kebap",
+    "latitude": 49.143113,
+    "longitude": 9.220292,
+    "type": "döner",
+    "description": "Optional description",
+    "visible": true
+    },
+    {
+    "name": "Efendi Kebap",
+    "latitude": 49.120294,
+    "longitude": 9.207653,
+    "type": "döner",
+    "description": "Optional description",
+    "visible": true
+    },
+    {
+    "name": "Heilbronn Hbf",
+    "latitude": 49.142915,
+    "longitude": 9.208302,
+    "type": "train station",
+    "description": "Optional description",
+    "visible": true
+    },
+    {
+    "name": "GRAVITY",
+    "latitude": 49.148884,
+    "longitude": 9.215436,
+    "type": "job",
+    "description": "Optional description",
+    "visible": true
+    },
+    {
+    "name": "Eroscenter Heilbronn",
+    "latitude": 49.143294,
+    "longitude": 9.203030,
+    "type": "brothel",
+    "description": "Optional description",
+    "visible": true
+    },
+    {
+    "name": "Bibliothek LIV",
+    "latitude": 49.149512,
+    "longitude": 9.216545,
+    "type": "library",
+    "description": "Optional description",
+    "visible": true
+    },
+    {
+    "name": "Kaffeebucht",
+    "latitude": 49.133654,
+    "longitude": 9.207746,
+    "type": "bar",
+    "description": "Optional description",
+    "visible": true
+    },
+    {
+    "name": "The Gents Barbershop",
+    "latitude": 49.139275,
+    "longitude": 9.221432,
+    "type": "barber",
+    "description": "Optional description",
+    "visible": true
+    },
+    {
+    "name": "King & Queen",
+    "latitude": 49.141574,
+    "longitude": 9.217444,
+    "type": "barber",
+    "description": "Optional description",
+    "visible": true
+    },
+    {
+    "name": "Rewe Sülmerstraße",
+    "latitude": 49.144472,
+    "longitude": 9.220729,
+    "type": "supermarket",
+    "description": "Optional description",
+    "visible": true
+    },
+    {
+    "name": "Lidl Urbanstraße",
+    "latitude": 49.135111,
+    "longitude": 9.220337,
+    "type": "supermarket",
+    "description": "Optional description",
+    "visible": true
+    },
+    {
+    "name": "ALDI Stuttgarter Str.",
+    "latitude": 49.133476,
+    "longitude": 9.227018,
+    "type": "supermarket",
+    "description": "Optional description",
+    "visible": true
+    },
+    {
+    "name": "Kaufland Olgastraße",
+    "latitude": 49.136633,
+    "longitude": 9.208256,
+    "type": "supermarket",
+    "description": "Optional description",
+    "visible": true
+    },
+    {
+    "name": "Edeka Charlottenstraße",
+    "latitude": 49.131079,
+    "longitude": 9.220342,
+    "type": "supermarket",
+    "description": "Optional description",
+    "visible": true
+    },
+    {
+    "name": "Musikpark Heilbronn",
+    "latitude": 49.152029,
+    "longitude": 9.211631,
+    "type": "club",
+    "description": "Optional description",
+    "visible": true
+    },
+    {
+    "name": "Wertwiesenpark",
+    "latitude": 49.130221,
+    "longitude": 9.202505,
+    "type": "park",
+    "description": "Optional description",
+    "visible": true
+    }
+]

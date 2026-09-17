@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"
+    />
+    <meta name="theme-color" content="#000000" />
+    <title>Heilbronx</title>
+    <link rel="icon" type="image/png" href="/images/h_logo.png" />
+  </head>
+  <body>
+    <div id="map-wrapper" class="map-wrapper">
+      <div id="map" class="map"></div>
+      <!-- Moved into the map's float pane by src/player.js once the map exists. -->
+      <div id="player" class="player-marker" hidden>
+        <img id="player-icon" class="player-marker__icon" alt="" draggable="false" />
+      </div>
+    </div>
+
+    <img class="logo" src="/images/heilbronx_logo.png" alt="Heilbronx" draggable="false" />
+
+    <aside id="legend" class="legend" aria-label="Map legend"></aside>
+
+    <button id="compass-button" class="compass-button" type="button" hidden>
+      Enable compass
+    </button>
+
+    <div id="crosshair" class="crosshair" aria-hidden="true">
+      <span class="crosshair__line crosshair__line--left"></span>
+      <span class="crosshair__line crosshair__line--right"></span>
+      <span class="crosshair__line crosshair__line--up"></span>
+      <span class="crosshair__line crosshair__line--down"></span>
+    </div>
+
+    <div id="map-error" class="map-error" role="alert" hidden></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
