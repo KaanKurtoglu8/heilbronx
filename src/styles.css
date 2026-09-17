@@ -13,9 +13,9 @@
   --player-size: 44px;
 
   /* Legend */
-  --legend-width: 150px;
-  --legend-font-size: 13px;
-  --legend-icon-size: 26px;
+  --legend-width: 118px;
+  --legend-font-size: 12px;
+  --legend-icon-size: 22px;
 
   /* Logo */
   --logo-width: 220px;
@@ -49,9 +49,9 @@
     --marker-size: 32px;
     --marker-label-font-size: 12px;
     --player-size: 36px;
-    --legend-width: 112px;
-    --legend-font-size: 11px;
-    --legend-icon-size: 20px;
+    --legend-width: 102px;
+    --legend-font-size: 10px;
+    --legend-icon-size: 18px;
     --logo-width: 150px;
   }
 }
@@ -256,8 +256,8 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 6px 8px;
+  gap: 6px;
+  padding: 5px 6px;
   background: #000000;
   color: #ffffff;
   font-size: var(--legend-font-size);
@@ -279,9 +279,12 @@ body {
 }
 
 .legend__label {
+  min-width: 0;
+  line-height: 1.15;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  /* Multi-word labels wrap at spaces ("Train / Station"); words stay intact. */
+  overflow-wrap: normal;
+  word-break: normal;
 }
 
 .legend__icon {
