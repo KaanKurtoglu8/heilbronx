@@ -185,9 +185,17 @@
     },
     {
     "name": "Wertwiesenpark",
-    "latitude": 49.130221,
-    "longitude": 9.202505,
+    "latitude": 49.129371,
+    "longitude": 9.202211,
     "type": "park",
+    "description": "Optional description",
+    "visible": true
+    },
+    {
+    "name": "Wartberg",
+    "latitude": 49.157372,
+    "longitude": 9.232918,
+    "type": "vineyard",
     "description": "Optional description",
     "visible": true
     }

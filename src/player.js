@@ -45,7 +45,7 @@ function screenAngle() {
   return (window.screen && window.screen.orientation && window.screen.orientation.angle) || 0;
 }
 
-export function createPlayer(map, { playerEl, iconEl, compassButton }) {
+export function createPlayer(map, { playerEl, iconEl }) {
   if (!('geolocation' in navigator)) {
     console.info('Geolocation is not supported; no player marker.');
     return;
@@ -127,36 +127,58 @@ export function createPlayer(map, { playerEl, iconEl, compassButton }) {
     }
   }
 
+  // iOS only allows DeviceOrientationEvent.requestPermission() from inside a
+  // user gesture, so we request it silently on the first tap/click after the
+  // player location is known. No UI; denied or unsupported simply means no
+  // compass rotation.
   const needsOrientationPermission =
     typeof DeviceOrientationEvent !== 'undefined' &&
     typeof DeviceOrientationEvent.requestPermission === 'function';
 
-  let compassPromptShown = false;
+  const MAX_PERMISSION_ATTEMPTS = 3;
+  let permissionAttempts = 0;
+  let permissionResolved = false;
+  let gestureListenerArmed = false;
 
-  function maybeShowCompassButton() {
-    if (!needsOrientationPermission || compassPromptShown) return;
-    compassPromptShown = true;
-    compassButton.hidden = false;
-    compassButton.addEventListener(
-      'click',
-      () => {
-        DeviceOrientationEvent.requestPermission()
-          .then((state) => {
-            if (state === 'granted') {
-              window.addEventListener('deviceorientation', handleOrientation);
-            } else {
-              console.info('Compass permission not granted; player stays unrotated or uses GPS heading.');
-            }
-          })
-          .catch((err) => {
-            console.info('Compass permission request failed:', err && err.message);
-          })
-          .finally(() => {
-            compassButton.hidden = true;
-          });
-      },
-      { once: true },
-    );
+  function requestCompassPermission() {
+    if (permissionResolved || permissionAttempts >= MAX_PERMISSION_ATTEMPTS) {
+      disarmGestureListener();
+      return;
+    }
+    permissionAttempts += 1;
+    DeviceOrientationEvent.requestPermission()
+      .then((state) => {
+        permissionResolved = true;
+        disarmGestureListener();
+        if (state === 'granted') {
+          window.addEventListener('deviceorientation', handleOrientation);
+        } else {
+          console.info('Compass permission not granted; player stays unrotated or uses GPS heading.');
+        }
+      })
+      .catch((err) => {
+        // Typically "not from a user gesture"; the next tap retries.
+        console.info('Compass permission request failed:', err && err.message);
+      });
+  }
+
+  const GESTURE_EVENTS = ['click', 'touchend'];
+
+  function armGestureListener() {
+    if (!needsOrientationPermission || gestureListenerArmed || permissionResolved) return;
+    gestureListenerArmed = true;
+    // Capture phase so marker taps (which stop propagation) still count.
+    for (const type of GESTURE_EVENTS) {
+      window.addEventListener(type, requestCompassPermission, { capture: true, passive: true });
+    }
+  }
+
+  function disarmGestureListener() {
+    if (!gestureListenerArmed) return;
+    gestureListenerArmed = false;
+    for (const type of GESTURE_EVENTS) {
+      window.removeEventListener(type, requestCompassPermission, { capture: true });
+    }
   }
 
   if (!needsOrientationPermission) {
@@ -171,7 +193,7 @@ export function createPlayer(map, { playerEl, iconEl, compassButton }) {
       position = new google.maps.LatLng(latitude, longitude);
       playerEl.hidden = false;
       overlay.draw();
-      maybeShowCompassButton();
+      armGestureListener();
 
       const gpsHeadingUsable =
         Number.isFinite(heading) && (speed === null || speed === undefined || speed >= MIN_GPS_SPEED_MPS);

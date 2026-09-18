@@ -37,7 +37,6 @@
   --z-map: 0;
   --z-logo: 30;
   --z-legend: 40;
-  --z-compass-button: 45;
   --z-crosshair: 60;
   --z-error: 70;
 
@@ -292,26 +291,6 @@ body {
   width: var(--legend-icon-size);
   height: var(--legend-icon-size);
   object-fit: contain;
-}
-
-/* ---- Compass permission button (iOS only) ------------------------------ */
-
-.compass-button {
-  position: fixed;
-  left: 10px;
-  bottom: 28px;
-  z-index: var(--z-compass-button);
-  padding: 6px 10px;
-  border: 2px solid #ffffff;
-  border-radius: 0;
-  background: #000000;
-  color: #ffffff;
-  font-family: var(--font-stack);
-  font-size: 12px;
-  font-weight: bold;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  cursor: pointer;
 }
 
 /* ---- Desktop crosshair ------------------------------------------------- */

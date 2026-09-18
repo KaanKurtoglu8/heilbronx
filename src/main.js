@@ -42,7 +42,6 @@ async function init() {
   const legendEl = document.getElementById('legend');
   const playerEl = document.getElementById('player');
   const playerIconEl = document.getElementById('player-icon');
-  const compassButton = document.getElementById('compass-button');
   const crosshairEl = document.getElementById('crosshair');
 
   // 1. The single map instance, framed by initialBounds and limited by cameraBounds.
@@ -69,7 +68,7 @@ async function init() {
   map.addListener('click', () => markers.clearSelection());
 
   // 4. Live player and desktop crosshair.
-  createPlayer(map, { playerEl, iconEl: playerIconEl, compassButton });
+  createPlayer(map, { playerEl, iconEl: playerIconEl });
   initCrosshair(mapEl, crosshairEl);
 }
 
